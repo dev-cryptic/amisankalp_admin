@@ -7,6 +7,7 @@ const routes = require("./routes");
 const paymentController = require("./controllers/payment.controller");
 const notFound = require("./middleware/notFound");
 const errorHandler = require("./middleware/errorHandler");
+const contentRoutes = require("./routes/content.routes");
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.post("/api/campaign-payments/webhook", express.raw({ type: "application/json
 
 app.use(express.json({ limit: "100kb" }));
 app.use("/api", routes);
+app.use("/api/content", contentRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

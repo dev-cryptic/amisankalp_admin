@@ -1,0 +1,13 @@
+const router = require('express').Router();
+const ctrl = require('../controllers/content.controller');
+const adminAuth = require('../middleware/adminAuth');
+const upload = require('../middleware/uploadContent');
+const validateId = require('../middleware/validateId');
+const { adminLimiter } = require('../middleware/rateLimiter');
+const admin = [adminLimiter, adminAuth];
+router.get('/:type', ctrl.publicList);
+router.get('/:type/admin/all', ...admin, ctrl.adminList);
+router.post('/', ...admin, upload, ctrl.create);
+router.put('/:id', ...admin, validateId, upload, ctrl.update);
+router.delete('/:id', ...admin, validateId, ctrl.remove);
+module.exports = router;
